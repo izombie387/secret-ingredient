@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://bkyo1wfk35ocb"]
+
+[ext_resource type="PackedScene" uid="uid://c8u3f01424aqg" path="res://models/banana.002.glb" id="1_mb6cj"]
+[ext_resource type="Material" uid="uid://cqr30ro2sxant" path="res://models/banana-mat.tres" id="2_s1qo3"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mb6cj"]
+radius = 0.27539063
+height = 1.7558911
+
+[node name="Banana" instance=ExtResource("1_mb6cj")]
+
+[node name="Col" type="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.008221507, -0.15336016, 0)
+shape = SubResource("CapsuleShape3D_mb6cj")
+debug_color = Color(0, 11.708403, 13.539555, 1)
+
+[node name="Banana" parent="." index="1"]
+surface_material_override/0 = ExtResource("2_s1qo3")

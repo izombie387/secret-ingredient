@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://cqr30ro2sxant"]
+
+[ext_resource type="Texture2D" uid="uid://dxp8iy7ckk2ii" path="res://models/banana_banana-texture.png" id="1_jpj33"]
+
+[resource]
+shading_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("1_jpj33")
+texture_filter = 1

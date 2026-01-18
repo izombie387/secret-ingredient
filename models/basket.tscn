@@ -1,0 +1,49 @@
+[gd_scene load_steps=8 format=3 uid="uid://bwnri4xteij51"]
+
+[ext_resource type="PackedScene" uid="uid://dbhjhfhlwh270" path="res://models/basket.glb" id="1_x6l40"]
+[ext_resource type="ArrayMesh" uid="uid://5jev42q8j47j" path="res://models/basket-mat.tres" id="2_gmxtm"]
+[ext_resource type="Shader" uid="uid://btpm87p3gg1od" path="res://models/basket.gdshader" id="3_vqvth"]
+[ext_resource type="Texture2D" uid="uid://dgcvyn308dtya" path="res://models/basket-weave.png" id="4_cssux"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rowlo"]
+render_priority = 0
+shader = ExtResource("3_vqvth")
+shader_parameter/albedo_texture = ExtResource("4_cssux")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x6l40"]
+size = Vector3(0.49499512, 2.053711, 2.7050781)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gmxtm"]
+size = Vector3(2.7379684, 0.18566895, 2.7285156)
+
+[node name="basket" instance=ExtResource("1_x6l40")]
+
+[node name="Sphere" parent="." index="0"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+mesh = ExtResource("2_gmxtm")
+surface_material_override/0 = SubResource("ShaderMaterial_rowlo")
+
+[node name="L" type="CollisionShape3D" parent="." index="1"]
+transform = Transform3D(0.9901704, -0.13986613, 0, 0.13986613, 0.9901704, 0, 0, 0, 1, -1.6071129, 0, 0.014846802)
+shape = SubResource("BoxShape3D_x6l40")
+debug_color = Color(0, 11.708403, 13.539555, 1)
+
+[node name="R" type="CollisionShape3D" parent="." index="2"]
+transform = Transform3D(0.97887594, 0.20445505, 0, -0.20445505, 0.97887594, 0, 0, 0, 1, 1.7261913, 0, 0.014846802)
+shape = SubResource("BoxShape3D_x6l40")
+debug_color = Color(0, 11.708403, 13.539555, 1)
+
+[node name="F" type="CollisionShape3D" parent="." index="3"]
+transform = Transform3D(-4.371139e-08, -4.371139e-08, -1, -0.20954683, 0.9777986, -3.3581347e-08, 0.9777986, 0.20954683, -5.1900514e-08, -0.0117948055, 0, 1.4606904)
+shape = SubResource("BoxShape3D_x6l40")
+debug_color = Color(0, 11.708403, 13.539555, 1)
+
+[node name="B" type="CollisionShape3D" parent="." index="4"]
+transform = Transform3D(-4.371139e-08, -4.371139e-08, -1, 0.20295653, 0.9791878, -5.167317e-08, 0.9791878, -0.20295653, -3.3930146e-08, -0.05281043, 0, -1.7539395)
+shape = SubResource("BoxShape3D_x6l40")
+debug_color = Color(0, 11.708403, 13.539555, 1)
+
+[node name="Bot" type="CollisionShape3D" parent="." index="5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04694748, -0.9193312, 0.0126953125)
+shape = SubResource("BoxShape3D_gmxtm")
+debug_color = Color(0, 11.708403, 13.539555, 1)

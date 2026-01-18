@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3 uid="uid://curm6rnkswmi4"]
+
+[ext_resource type="Texture2D" uid="uid://bip5jeje3l2f0" path="res://ui-assets/dialog-border.png" id="1_am4tu"]
+[ext_resource type="Script" uid="uid://dug52lrcy74jy" path="res://dialog-box/dialog_box.gd" id="1_av33t"]
+
+[sub_resource type="Theme" id="Theme_am4tu"]
+
+[node name="Control" type="PanelContainer"]
+offset_right = 208.0
+offset_bottom = 131.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_av33t")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="."]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("1_am4tu")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Dialog-box" type="MarginContainer" parent="."]
+layout_mode = 2
+
+[node name="Label" type="RichTextLabel" parent="Dialog-box"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme = SubResource("Theme_am4tu")
+bbcode_enabled = true
+text = "   Hi, could you make me a basket for my friend Rachel? She loves apples and bananas even though she can be sour at times. -Sam"
+autowrap_mode = 2

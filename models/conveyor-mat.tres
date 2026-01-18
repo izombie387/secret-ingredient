@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://s8v068scfih1"]
+
+[ext_resource type="Texture2D" uid="uid://mea1hybohqym" path="res://models/conveyor-belt-text.png" id="1_6ihlu"]
+
+[resource]
+shading_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("1_6ihlu")

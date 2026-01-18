@@ -1,0 +1,11 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://ccgonjc8lkp2g"]
+
+[ext_resource type="FontFile" uid="uid://1t8h2yose2ub" path="res://ui-assets/BoldPixels.otf" id="1_7awpw"]
+
+[resource]
+default_font = ExtResource("1_7awpw")
+default_font_size = 16
+MarginContainer/constants/margin_bottom = 7
+MarginContainer/constants/margin_left = 12
+MarginContainer/constants/margin_right = 2
+MarginContainer/constants/margin_top = 5

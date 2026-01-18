@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://nyp0mhvrrwui"]
+
+[ext_resource type="PackedScene" uid="uid://fsgi1s6gc6p3" path="res://models/conveyor.glb" id="1_56sq3"]
+[ext_resource type="Material" uid="uid://s8v068scfih1" path="res://models/conveyor-mat.tres" id="2_1ruaq"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1ruaq"]
+friction = 0.9
+bounce = 0.5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1ruaq"]
+size = Vector3(8.922974, 1, 1)
+
+[node name="conveyor" instance=ExtResource("1_56sq3")]
+physics_material_override = SubResource("PhysicsMaterial_1ruaq")
+
+[node name="Cylinder" parent="." index="0"]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0, 0)
+surface_material_override/0 = ExtResource("2_1ruaq")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1"]
+transform = Transform3D(1.3001807, 0, 0, 0, 1, 0, 0, 0, 2.8117676, 0.70016444, 0.6396993, 0)
+shape = SubResource("BoxShape3D_1ruaq")
+debug_color = Color(0, 11.708403, 13.539555, 1)

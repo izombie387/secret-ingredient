@@ -1,0 +1,24 @@
+[gd_scene load_steps=6 format=3 uid="uid://cbs1reuv3fvf4"]
+
+[ext_resource type="PackedScene" uid="uid://cbhmniv5rys8u" path="res://models/apple.glb" id="1_3ed3y"]
+[ext_resource type="Material" uid="uid://c0owuodijdtnw" path="res://models/apple-mat.tres" id="2_whgpf"]
+[ext_resource type="Material" uid="uid://bjr83qogtxcd4" path="res://models/stem-mat.tres" id="3_whgpf"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_3ed3y"]
+friction = 0.5
+bounce = 0.2
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_3ed3y"]
+radius = 0.545
+
+[node name="apple" instance=ExtResource("1_3ed3y")]
+physics_material_override = SubResource("PhysicsMaterial_3ed3y")
+
+[node name="Apple" parent="." index="0"]
+surface_material_override/0 = ExtResource("2_whgpf")
+
+[node name="Col" type="CollisionShape3D" parent="." index="1"]
+shape = SubResource("SphereShape3D_3ed3y")
+
+[node name="StemLeaf" parent="." index="2"]
+surface_material_override/0 = ExtResource("3_whgpf")

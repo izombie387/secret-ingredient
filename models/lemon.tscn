@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=4 uid="uid://bd72162bcbkap"]
+
+[ext_resource type="PackedScene" uid="uid://jv858hfp4o1b" path="res://models/lemon.glb" id="1_ovpdu"]
+[ext_resource type="Material" uid="uid://bmdkr6ttmcuwl" path="res://models/lemon-mat.tres" id="2_wlpt6"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ovpdu"]
+friction = 0.7
+bounce = 0.3
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_7i82c"]
+resource_name = "lemon_Sphere"
+_surfaces = [{
+"aabb": AABB(-0.5403767, -0.38217992, -0.39616972, 1.0807534, 0.76435983, 0.79233944),
+"attribute_data": PackedByteArray("VJUQ4v9/QcKqqkHC/39PPapqEOJVVUHCVVVPPapq7h+qKk89/z/uH6oqQcL/PxDiVRXuH1UVEOKqqk89VJXuH1TVQcL/vxDiVNVPPf+/7h+p6u4fqeoQ4v9/yH9VVch/qirIf6qqyH8AAEHCAADIfwAATz1U1ch//v9PPf7/yH/+/0HC"),
+"format": 34896613399,
+"index_count": 108,
+"index_data": PackedByteArray("AAABAAIAAgABABYABAAFAAEAAQAFABcAAQAXABYABQAYABcAAgAWABkACwAKAAUABQAKABgADQAaAAoACgAaABsACgAbABgAGAAbABwAGAAcAAgAFwAYAAgACAAcAAwAFwAIAAYAFgAXAAYABgAIAAkAFgAGAAMAAwAGAAcAGQAWAAMAGQADAA4ADgADAA8AHQAZAA4AEgAOABMAHQAOABIAHgASABQAHwASAB4AHwAdABIAIAAdAB8AEAAZAB0AIAAQAB0AFQAQACAAEAACABkAEQACABAA"),
+"lods": [0.7180374, PackedByteArray("AAABAAIAAgABAAMABAAFAAEAAQAFAAMAAwAFAAYAAwAGAAcABQAIAAYABgAIAAkABQAKAAgACwAKAAUACgAMAAgACgANAAwAAgADAA4ADgADAA8AEAACAA4AEQACABAAEAAOABIAEgAOABMAFAAQABIAFQAQABQA")],
+"name": "Material.001",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 33,
+"vertex_data": PackedByteArray("AAD/f/9/V+F9JX0lvlKq9H0l/399JW7ugdp9Jb5Sb9MAAP9//3///30lfSVArY/Xgdp9JUCtU8H///9//3//v4Ha/3+B2rrD////f/9/Ict9Jf9/gdq6wwAA/3//f1fh////f/9/V+EAAP9//38hy4Ha/399JW7u////f/9/Ict9JYHavlJv0wAA/3//fyHLgdqB2r5SqvT///9//39X4f///3//f///AAD/f/9//7//fwAA/z/+4v9/AAD/v/3J/3//f////7//f/9/AAD//30lgdpArV/L/3////+//cmB2oHaQK2QzP9/////P/7igdqB2kCttuL/f////7/9yX0lgdpAreS4J+Lqzl9L+FvCyMLIfFEOPP8//3/YTuVyXHBXRf9/AADYmCZnHqM9RiZn2JjrTtadE7EoYuBcwbk8Nzw3wjkeI4Ku8MM8xuDcn7QGpNcdFDH/v/9//3///x9OH04BXgFe/3//f/+//78AhY26/aH9ofi59ITfsd+xTqpsk/2h/aH6msK6")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ovpdu"]
+radius = 0.373
+
+[node name="lemon" instance=ExtResource("1_ovpdu")]
+physics_material_override = SubResource("PhysicsMaterial_ovpdu")
+
+[node name="Sphere" parent="." index="0"]
+mesh = SubResource("ArrayMesh_7i82c")
+surface_material_override/0 = ExtResource("2_wlpt6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1"]
+shape = SubResource("SphereShape3D_ovpdu")

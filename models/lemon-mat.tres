@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://bmdkr6ttmcuwl"]
+
+[ext_resource type="Texture2D" uid="uid://dc56tl2m8wubg" path="res://models/lemon.png" id="1_jvflr"]
+
+[resource]
+shading_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("1_jvflr")
