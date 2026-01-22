@@ -1,0 +1,56 @@
+[gd_scene load_steps=5 format=3 uid="uid://clieqdcfnauch"]
+
+[ext_resource type="Script" uid="uid://bmgwq5kpwyijr" path="res://temp/test-scroll_container.gd" id="1_c3705"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_c3705"]
+outline_size = 5
+outline_color = Color(1, 0.34117648, 1, 1)
+
+[sub_resource type="Gradient" id="Gradient_c3705"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4lxbs"]
+gradient = SubResource("Gradient_c3705")
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SumNode" type="Node2D" parent="."]
+position = Vector2(46, 45)
+script = ExtResource("1_c3705")
+
+[node name="debug-rect" type="ColorRect" parent="SumNode"]
+offset_left = -46.0
+offset_top = -45.0
+offset_right = -6.0
+offset_bottom = -5.0
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+size = Vector2i(480, 360)
+
+[node name="Label" type="Label" parent="SubViewportContainer/SubViewport"]
+offset_right = 40.0
+offset_bottom = 16.0
+text = "testest"
+label_settings = SubResource("LabelSettings_c3705")
+
+[node name="TextureRect" type="TextureRect" parent="SubViewportContainer/SubViewport"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_4lxbs")

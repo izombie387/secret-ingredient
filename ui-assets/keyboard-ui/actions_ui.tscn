@@ -1,0 +1,320 @@
+[gd_scene load_steps=31 format=3 uid="uid://b238iufku6jog"]
+
+[ext_resource type="Script" uid="uid://cy0d6ddal5u8c" path="res://ui-assets/keyboard-ui/actions_ui.gd" id="1_0diff"]
+[ext_resource type="Theme" uid="uid://ccgonjc8lkp2g" path="res://ui-assets/game-theme.tres" id="2_85evl"]
+[ext_resource type="PackedScene" uid="uid://cukwake2t1kbe" path="res://ui-assets/keyboard-ui/key.tscn" id="2_u2d7d"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5yc"]
+border_width_right = 3
+border_width_bottom = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_85evl"]
+border_width_right = 3
+border_width_bottom = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n626r"]
+border_width_left = 1
+border_width_right = 3
+border_width_bottom = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d0vfa"]
+border_width_left = 1
+border_width_right = 2
+border_width_bottom = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oyjen"]
+border_width_left = 1
+border_width_right = 2
+border_width_bottom = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t5eau"]
+border_width_left = 2
+border_width_right = 1
+border_width_bottom = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tp5h3"]
+border_width_left = 2
+border_width_right = 1
+border_width_bottom = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bjtea"]
+border_width_left = 3
+border_width_right = 1
+border_width_bottom = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1fk70"]
+border_width_left = 3
+border_width_bottom = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h6ihj"]
+border_width_left = 3
+border_width_bottom = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rff3o"]
+border_width_top = 2
+border_width_right = 3
+border_width_bottom = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dpv30"]
+border_width_top = 2
+border_width_right = 3
+border_width_bottom = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4vbnb"]
+border_width_left = 1
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3fv24"]
+border_width_left = 1
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vmjga"]
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3jr5h"]
+border_width_left = 2
+border_width_top = 2
+border_width_right = 1
+border_width_bottom = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r62o0"]
+border_width_left = 2
+border_width_top = 2
+border_width_right = 1
+border_width_bottom = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_20xlw"]
+border_width_left = 3
+border_width_top = 2
+border_width_bottom = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w0hhq"]
+border_width_left = 3
+border_width_top = 2
+border_width_bottom = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1oqqn"]
+border_width_top = 3
+border_width_right = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wf0sp"]
+border_width_top = 3
+border_width_right = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bi8t7"]
+border_width_left = 1
+border_width_top = 3
+border_width_right = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mwsvr"]
+border_width_left = 2
+border_width_top = 3
+border_width_right = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dr8u4"]
+border_width_left = 2
+border_width_top = 3
+border_width_right = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_11jeq"]
+border_width_left = 3
+border_width_top = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ojpjc"]
+border_width_left = 3
+border_width_top = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qt3f0"]
+border_width_left = 2
+border_width_right = 2
+border_width_bottom = 4
+
+[node name="ActionsUI" type="CenterContainer"]
+offset_right = 320.0
+offset_bottom = 96.0
+script = ExtResource("1_0diff")
+disabled_color = Color(0.229, 0.229, 0.229, 1)
+
+[node name="Rows" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme = ExtResource("2_85evl")
+theme_override_constants/separation = -2
+
+[node name="Top" type="HBoxContainer" parent="Rows"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 0
+
+[node name="Q" type="Panel" parent="Rows/Top" instance=ExtResource("2_u2d7d")]
+custom_minimum_size = Vector2(32, 26)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_yf5yc")
+
+[node name="W" type="Panel" parent="Rows/Top" instance=ExtResource("2_u2d7d")]
+custom_minimum_size = Vector2(32, 26)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_85evl")
+
+[node name="E" type="Panel" parent="Rows/Top" instance=ExtResource("2_u2d7d")]
+custom_minimum_size = Vector2(32, 26)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_n626r")
+
+[node name="R" type="Panel" parent="Rows/Top" instance=ExtResource("2_u2d7d")]
+custom_minimum_size = Vector2(32, 26)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_d0vfa")
+
+[node name="T" type="Panel" parent="Rows/Top" instance=ExtResource("2_u2d7d")]
+custom_minimum_size = Vector2(32, 26)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_oyjen")
+
+[node name="Y" type="Panel" parent="Rows/Top" instance=ExtResource("2_u2d7d")]
+custom_minimum_size = Vector2(32, 26)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_t5eau")
+
+[node name="U" type="Panel" parent="Rows/Top" instance=ExtResource("2_u2d7d")]
+custom_minimum_size = Vector2(32, 26)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tp5h3")
+
+[node name="I" type="Panel" parent="Rows/Top" instance=ExtResource("2_u2d7d")]
+custom_minimum_size = Vector2(32, 26)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bjtea")
+
+[node name="O" type="Panel" parent="Rows/Top" instance=ExtResource("2_u2d7d")]
+custom_minimum_size = Vector2(32, 26)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1fk70")
+
+[node name="P" type="Panel" parent="Rows/Top" instance=ExtResource("2_u2d7d")]
+custom_minimum_size = Vector2(32, 26)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_h6ihj")
+
+[node name="Middle" type="HBoxContainer" parent="Rows"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 0
+
+[node name="A" type="Panel" parent="Rows/Middle" instance=ExtResource("2_u2d7d")]
+custom_minimum_size = Vector2(32, 26)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rff3o")
+
+[node name="S" type="Panel" parent="Rows/Middle" instance=ExtResource("2_u2d7d")]
+custom_minimum_size = Vector2(32, 26)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dpv30")
+
+[node name="D" type="Panel" parent="Rows/Middle" instance=ExtResource("2_u2d7d")]
+custom_minimum_size = Vector2(32, 26)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4vbnb")
+
+[node name="F" type="Panel" parent="Rows/Middle" instance=ExtResource("2_u2d7d")]
+custom_minimum_size = Vector2(32, 26)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3fv24")
+
+[node name="G" type="Panel" parent="Rows/Middle" instance=ExtResource("2_u2d7d")]
+custom_minimum_size = Vector2(32, 26)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vmjga")
+
+[node name="H" type="Panel" parent="Rows/Middle" instance=ExtResource("2_u2d7d")]
+custom_minimum_size = Vector2(32, 26)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3jr5h")
+
+[node name="J" type="Panel" parent="Rows/Middle" instance=ExtResource("2_u2d7d")]
+custom_minimum_size = Vector2(32, 26)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_r62o0")
+
+[node name="K" type="Panel" parent="Rows/Middle" instance=ExtResource("2_u2d7d")]
+custom_minimum_size = Vector2(32, 26)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_20xlw")
+
+[node name="L" type="Panel" parent="Rows/Middle" instance=ExtResource("2_u2d7d")]
+custom_minimum_size = Vector2(32, 26)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w0hhq")
+
+[node name="Bottom" type="HBoxContainer" parent="Rows"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 0
+
+[node name="Z" type="Panel" parent="Rows/Bottom" instance=ExtResource("2_u2d7d")]
+custom_minimum_size = Vector2(32, 26)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1oqqn")
+
+[node name="X" type="Panel" parent="Rows/Bottom" instance=ExtResource("2_u2d7d")]
+custom_minimum_size = Vector2(32, 26)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wf0sp")
+
+[node name="C" type="Panel" parent="Rows/Bottom" instance=ExtResource("2_u2d7d")]
+custom_minimum_size = Vector2(32, 26)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bi8t7")
+
+[node name="V" type="Panel" parent="Rows/Bottom" instance=ExtResource("2_u2d7d")]
+custom_minimum_size = Vector2(32, 26)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mwsvr")
+
+[node name="B" type="Panel" parent="Rows/Bottom" instance=ExtResource("2_u2d7d")]
+custom_minimum_size = Vector2(32, 26)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dr8u4")
+
+[node name="N" type="Panel" parent="Rows/Bottom" instance=ExtResource("2_u2d7d")]
+custom_minimum_size = Vector2(32, 26)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_11jeq")
+
+[node name="M" type="Panel" parent="Rows/Bottom" instance=ExtResource("2_u2d7d")]
+custom_minimum_size = Vector2(32, 26)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ojpjc")
+
+[node name="Ship" type="HBoxContainer" parent="Rows"]
+layout_mode = 2
+alignment = 1
+
+[node name="Ship" type="Panel" parent="Rows/Ship"]
+custom_minimum_size = Vector2(128, 24)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_qt3f0")
+
+[node name="Label" type="Label" parent="Rows/Ship/Ship"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -17.5
+offset_right = 20.0
+offset_bottom = 17.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Ship"
+horizontal_alignment = 1
+vertical_alignment = 1

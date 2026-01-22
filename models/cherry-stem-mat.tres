@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://b7pj4c0shv48s"]
+
+[ext_resource type="Texture2D" uid="uid://bp6ry07tboeo2" path="res://models/cherry-stem.png" id="1_3lioi"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+shading_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("1_3lioi")
+texture_filter = 0

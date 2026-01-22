@@ -1,0 +1,179 @@
+[gd_scene load_steps=15 format=4 uid="uid://hsoboeuf0h2w"]
+
+[ext_resource type="Script" uid="uid://bf64c07636tvi" path="res://game.gd" id="1_eow3j"]
+[ext_resource type="Texture2D" uid="uid://dyt5ltlg2u5wf" path="res://backgrounds/factory-tex.png" id="2_j5wjh"]
+[ext_resource type="Script" uid="uid://dug52lrcy74jy" path="res://dialog-box/ui-and-dialog.gd" id="3_vef74"]
+[ext_resource type="PackedScene" uid="uid://curm6rnkswmi4" path="res://dialog-box/dialog_box.tscn" id="4_hve3p"]
+[ext_resource type="PackedScene" uid="uid://bwnri4xteij51" path="res://models/basket.tscn" id="5_mfdv2"]
+[ext_resource type="PackedScene" uid="uid://nyp0mhvrrwui" path="res://models/conveyor.tscn" id="6_iotsf"]
+[ext_resource type="Shader" uid="uid://chkhh20hocpj3" path="res://screen-effects/dfdx-screen.gdshader" id="7_lc2xo"]
+[ext_resource type="Script" uid="uid://bj283fgtdmhyb" path="res://sfx.gd" id="8_j5wjh"]
+
+[sub_resource type="Environment" id="Environment_ha2ad"]
+background_mode = 3
+sky_custom_fov = 51.0
+sky_rotation = Vector3(0.72431165, 2.6529005, 0)
+ambient_light_source = 2
+ambient_light_color = Color(0.27370557, 0.27370554, 0.27370548, 1)
+ambient_light_sky_contribution = 0.5
+ambient_light_energy = 3.35
+reflected_light_source = 1
+tonemap_mode = 2
+
+[sub_resource type="Animation" id="Animation_jhenp"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("conveyor/Cylinder:surface_material_override/0:uv1_offset:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("conveyor:constant_linear_velocity:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_edukv"]
+resource_name = "convey"
+length = 4.0
+step = 0.1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("conveyor:constant_linear_velocity:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 2, 1, 1),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, -4, -0.6, -0.15255523, 0, 0, -4, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 1, 3, 4)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("conveyor/Cylinder:surface_material_override/0:uv1_offset:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 0),
+"points": PackedFloat32Array(0, 0, 0, 1.4040557, 0.018988099, 1, -1.2, -0.0123484135, 0, 0),
+"times": PackedFloat32Array(0, 3.75)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4ha6r"]
+_data = {
+&"RESET": SubResource("Animation_jhenp"),
+&"convey": SubResource("Animation_edukv")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sr4ah"]
+shader = ExtResource("7_lc2xo")
+shader_parameter/threshold = 0.16999999620016
+
+[sub_resource type="AudioStreamWAV" id="AudioStreamWAV_eow3j"]
+data = PackedByteArray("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")
+format = 3
+
+[node name="Game" type="Node3D"]
+script = ExtResource("1_eow3j")
+basket_check_delay = 0.55
+display_feedback_delay = 2.0
+basket_spin = 25.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_ha2ad")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+light_energy = 0.653
+directional_shadow_mode = 0
+metadata/_edit_lock_ = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.98699164, 0.031659182, -0.1576239, 0.019579783, 0.9494516, 0.31330237, 0.15957516, -0.31231305, 0.9364808, -2.3755493, 6.944517, 10.726897)
+fov = 50.0
+near = 1.0
+far = 100.0
+
+[node name="DropPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.978792, 0)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="DialogUI" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 15.0
+offset_right = -4.0
+offset_bottom = -56.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_vef74")
+
+[node name="CustomerFeedback" parent="UI/DialogUI" instance=ExtResource("4_hve3p")]
+layout_mode = 1
+size_flags_horizontal = 2
+
+[node name="Orders" parent="UI/DialogUI" instance=ExtResource("4_hve3p")]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -164.0
+offset_right = 0.0
+grow_horizontal = 0
+size_flags_horizontal = 6
+
+[node name="basket" parent="." instance=ExtResource("5_mfdv2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8443904, 0.16584182)
+
+[node name="Background" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="TextureRect" type="TextureRect" parent="Background"]
+offset_right = 480.0
+offset_bottom = 360.0
+texture = ExtResource("2_j5wjh")
+
+[node name="conveyor" parent="." instance=ExtResource("6_iotsf")]
+collision_mask = 0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_4ha6r")
+}
+
+[node name="ScreenEffects" type="CanvasLayer" parent="."]
+layer = -1
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="ScreenEffects"]
+material = SubResource("ShaderMaterial_sr4ah")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.62850505, 0.6285051, 0.62850493, 1)
+
+[node name="Sfx" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamWAV_eow3j")
+bus = &"Sfx"
+script = ExtResource("8_j5wjh")
+
+[editable path="conveyor"]

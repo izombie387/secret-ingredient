@@ -5,7 +5,7 @@
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1ruaq"]
 friction = 0.9
-bounce = 0.5
+bounce = 0.2
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1ruaq"]
 size = Vector3(8.922974, 1, 1)

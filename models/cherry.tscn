@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3 uid="uid://v6bawkw20vmq"]
+
+[ext_resource type="PackedScene" uid="uid://vlchrnavfnen" path="res://models/cherries.glb" id="1_e2646"]
+[ext_resource type="Material" uid="uid://dlse2j2optig5" path="res://models/cherry-mat.tres" id="2_40ygg"]
+[ext_resource type="Material" uid="uid://b7pj4c0shv48s" path="res://models/cherry-stem-mat.tres" id="3_j6ykl"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1ww2s"]
+radius = 0.2993164
+height = 1.2597656
+
+[node name="cherries" instance=ExtResource("1_e2646")]
+
+[node name="Cube_001" parent="." index="0"]
+surface_material_override/0 = ExtResource("2_40ygg")
+
+[node name="Plane" parent="." index="1"]
+surface_material_override/0 = ExtResource("3_j6ykl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="2"]
+transform = Transform3D(0.18231733, 0.9152853, 0.359184, -0.9807111, 0.19546251, -0.00028772693, -0.07047037, -0.35220328, 0.9332667, 0.30491576, 0.05578502, -0.12708926)
+shape = SubResource("CapsuleShape3D_1ww2s")

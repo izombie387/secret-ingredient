@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://c76vb6b8x7006"]
+
+[ext_resource type="PackedScene" uid="uid://mdbidyld3p4c" path="res://models/pineapple.glb" id="1_ndxhd"]
+[ext_resource type="Material" uid="uid://5r27rilaq0iy" path="res://models/pineapple-mat.tres" id="2_x5oal"]
+[ext_resource type="Material" uid="uid://j4fe5llildex" path="res://models/pineapple-crown-mat.tres" id="3_lxldr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x5oal"]
+size = Vector3(1.722, 2.3211713, 1.722)
+
+[node name="pineapple" instance=ExtResource("1_ndxhd")]
+
+[node name="Cylinder" parent="." index="0"]
+transform = Transform3D(1.9431789, 0, 0, 0, 1.9431789, 0, 0, 0, 1.9431789, 0, -0.020250116, 0)
+surface_material_override/0 = ExtResource("2_x5oal")
+
+[node name="Plane" parent="." index="1"]
+transform = Transform3D(1.9431789, 0, 0, 0, 1.9431789, 0, 0, 0, 1.9431789, 0, 0.06319025, 0)
+surface_material_override/0 = ExtResource("3_lxldr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06889862, 0)
+shape = SubResource("BoxShape3D_x5oal")
